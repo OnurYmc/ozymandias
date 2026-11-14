@@ -1,0 +1,30 @@
+[llm]
+provider = "ollama"
+base_url = "http://localhost:11434"
+chat_model = "qwen3:8b"
+embed_model = "nomic-embed-text"
+
+[analyst]
+# The daily reading, predictions and scoring. "claude-code" runs the Claude Code CLI with
+# your Claude subscription login (no API key). Delete this section to use [llm] for everything.
+provider = "claude-code"
+model = "opus"           # a Claude Code model name: opus, sonnet, haiku or fable
+
+[pipeline]
+window_hours = 48        # articles considered when clustering
+max_clusters = 25        # top stories labelled and shown on the wall
+min_cluster_size = 3
+history_days = 7         # past readings fed into the synthesis
+fulltext_per_story = 2   # article bodies fetched for each story before labelling
+
+[gdelt]
+enabled = true
+max_records = 60         # articles taken from each 15-minute bulk file
+
+[schedule]
+ingest_minutes = 30
+daily_at = "07:00"       # local time for cluster + label + synthesize + score
+
+[server]
+host = "127.0.0.1"
+port = 4747

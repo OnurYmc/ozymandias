@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ozymandias</title>
+  <link rel="stylesheet" href="wall.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>OZYMANDIAS</h1>
+    <span id="status" class="status">loading…</span>
+    <label class="day">Day <select id="day"></select></label>
+  </header>
+
+  <main class="layout">
+    <section id="wall" class="wall" aria-label="Story wall"></section>
+
+    <aside class="console" aria-label="Reading">
+      <section>
+        <h2>Reading</h2>
+        <p id="mood" class="mood"></p>
+        <p id="overview"></p>
+      </section>
+      <section>
+        <h2>Themes</h2>
+        <ul id="themes" class="themes"></ul>
+      </section>
+      <section class="drift">
+        <div><h2>Rising</h2><ul id="rising"></ul></div>
+        <div><h2>Fading</h2><ul id="fading"></ul></div>
+      </section>
+      <section>
+        <h2>Attention <span id="trend-span" class="tally"></span></h2>
+        <p class="note">Share of the day's story coverage. The line shows each day; the figure is the change since the previous day.</p>
+        <h3>By topic</h3>
+        <div id="trend-categories" class="trend"></div>
+        <h3>By mood</h3>
+        <div id="trend-moods" class="trend"></div>
+      </section>
+      <section>
+        <h2>Predictions <span id="tally" class="tally"></span></h2>
+        <ul id="predictions" class="predictions"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="detail">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script src="wall.js"></script>
+</body>
+</html>
