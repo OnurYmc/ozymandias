@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 from typing import Protocol
 
 import httpx
@@ -32,14 +33,46 @@ class OllamaProvider:
         self.embed_model = cfg["embed_model"]
         self.client = httpx.Client(timeout=600)
 
+    def _start_server(self) -> bool:
+        """Launch `ollama serve` in the background and wait for it to answer."""
+        exe = shutil.which("ollama")
+        if not exe:
+            candidate = os.path.join(
+                os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe"
+            )
+            exe = candidate if os.path.exists(candidate) else None
+        if not exe:
+            return False
+        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(
+            subprocess, "DETACHED_PROCESS", 0
+        )
+        subprocess.Popen(
+            [exe, "serve"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, creationflags=flags,
+        )
+        for _ in range(30):
+            time.sleep(1)
+            try:
+                if self.client.get(f"{self.base_url}/api/version", timeout=3).status_code == 200:
+                    return True
+            except httpx.HTTPError:
+                pass
+        return False
+
     def _post(self, path: str, body: dict) -> dict:
         try:
-            resp = self.client.post(f"{self.base_url}{path}", json=body)
+            try:
+                resp = self.client.post(f"{self.base_url}{path}", json=body)
+            except httpx.ConnectError:
+                # Ollama is not running (its own auto-start can fail): start it and retry once.
+                if not self._start_server():
+                    raise
+                resp = self.client.post(f"{self.base_url}{path}", json=body)
             resp.raise_for_status()
             return resp.json()
         except httpx.ConnectError as exc:
             raise LLMError(
-                f"Cannot reach Ollama at {self.base_url}. Is it running? (`ollama serve`)"
+                f"Cannot reach Ollama at {self.base_url} and could not start it (`ollama serve`)"
             ) from exc
         except httpx.HTTPStatusError as exc:
             raise LLMError(f"Ollama error {exc.response.status_code}: {exc.response.text}") from exc
