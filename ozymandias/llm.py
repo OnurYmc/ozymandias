@@ -13,6 +13,12 @@ import httpx
 from .config import DATA_DIR, load_config
 
 
+# The server runs without a console (pythonw). A console program started from it would pop
+# up its own window, and so would every helper that program starts. This flag gives the child
+# a hidden console instead, which its own children inherit.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 class LLMError(RuntimeError):
     pass
 
@@ -43,12 +49,9 @@ class OllamaProvider:
             exe = candidate if os.path.exists(candidate) else None
         if not exe:
             return False
-        flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(
-            subprocess, "DETACHED_PROCESS", 0
-        )
         subprocess.Popen(
             [exe, "serve"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL, creationflags=flags,
+            stderr=subprocess.DEVNULL, creationflags=NO_WINDOW,
         )
         for _ in range(30):
             time.sleep(1)
@@ -147,6 +150,7 @@ class ClaudeCodeProvider:
             run = subprocess.run(
                 cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
                 timeout=self.timeout, cwd=self.cwd, env=env,
+                creationflags=NO_WINDOW,
             )
         except subprocess.TimeoutExpired as exc:
             raise LLMError(f"Claude Code did not answer within {self.timeout}s") from exc
