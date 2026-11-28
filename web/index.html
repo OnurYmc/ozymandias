@@ -4,48 +4,102 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ozymandias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="wall.css">
 </head>
 <body>
-  <header class="bar">
-    <h1>OZYMANDIAS</h1>
-    <select id="day" aria-label="Day"></select>
-    <span id="status" class="status"></span>
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand">OZYMANDIAS</div>
+      <div class="spacer"></div>
+      <nav class="daynav" aria-label="Day">
+        <button id="prev" class="icon-btn" aria-label="Previous day">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span id="day-label" class="mono"></span>
+        <button id="next" class="icon-btn" aria-label="Next day">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </nav>
+      <div id="status" class="mono dim small"></div>
+    </div>
   </header>
 
-  <main class="layout">
-    <section id="wall" class="wall" aria-label="Today's stories"></section>
+  <main class="wrap page">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Today's reading</div>
+        <h1 id="mood"></h1>
+        <p id="overview" class="overview"></p>
+      </div>
+      <div class="card record">
+        <div class="record-head">
+          <div class="eyebrow">Track record</div>
+          <div id="record-since" class="dim small"></div>
+        </div>
+        <div class="tiles">
+          <div class="tile hit"><b id="n-hit">0</b><span>hits</span></div>
+          <div class="tile miss"><b id="n-miss">0</b><span>misses</span></div>
+          <div class="tile open"><b id="n-open">0</b><span>still open</span></div>
+        </div>
+        <div id="record-bar" class="record-bar" aria-hidden="true"></div>
+        <p id="calibration" class="dim small"></p>
+      </div>
+    </section>
 
-    <aside class="console">
-      <section>
-        <p id="mood" class="mood"></p>
-        <p id="overview"></p>
-      </section>
+    <section class="cols">
+      <div class="col-main">
+        <div class="section-head">
+          <h2>The wall</h2>
+          <div class="dim small">Sized by coverage · bar = outlets reporting</div>
+        </div>
+        <div id="wall" class="wall"></div>
+      </div>
 
-      <section>
-        <h2>Track record</h2>
-        <div id="score" class="score"></div>
-        <ul id="judged" class="predictions"></ul>
-        <h2>Open predictions</h2>
-        <ul id="open" class="predictions"></ul>
-      </section>
+      <aside class="col-side">
+        <div>
+          <h2>Currents</h2>
+          <ol id="themes" class="themes"></ol>
+        </div>
+        <div class="drift">
+          <div>
+            <div class="eyebrow drift-head">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" class="up"><path d="M7 17L17 7M9 7h8v8"/></svg>Rising
+            </div>
+            <ul id="rising"></ul>
+          </div>
+          <div>
+            <div class="eyebrow drift-head">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg>Fading
+            </div>
+            <ul id="fading" class="dim"></ul>
+          </div>
+        </div>
+        <div>
+          <h2>Where attention went</h2>
+          <div id="shares" class="shares"></div>
+          <div class="dim small">Share of the day's coverage · change in points since the day before</div>
+        </div>
+      </aside>
+    </section>
 
-      <section>
-        <h2>Themes</h2>
-        <ul id="themes" class="themes"></ul>
-      </section>
-
-      <section class="drift">
-        <div><h2>Rising</h2><ul id="rising"></ul></div>
-        <div><h2>Fading</h2><ul id="fading"></ul></div>
-      </section>
-
-      <section>
-        <h2>Share of coverage today</h2>
-        <div id="trend-categories" class="trend"></div>
-        <div id="trend-moods" class="trend"></div>
-      </section>
-    </aside>
+    <section class="split">
+      <div>
+        <div class="section-head">
+          <h2>Judged</h2>
+          <div class="dim small">newest first</div>
+        </div>
+        <div id="judged" class="stack"></div>
+      </div>
+      <div>
+        <div class="section-head">
+          <h2>Due next</h2>
+          <button id="all-open" class="link-btn" hidden></button>
+        </div>
+        <div id="open" class="stack"></div>
+      </div>
+    </section>
   </main>
 
   <dialog id="detail">
