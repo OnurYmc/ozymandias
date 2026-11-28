@@ -10,16 +10,18 @@ later scored against what actually happened.
 
 ## What you get
 
-- **The wall** — a grid of screens, one per story, sized by how widely the story is
-  covered. Each screen cycles through the headlines different outlets ran. Click one for
-  the summary and links to the sources.
+- **The wall** — a grid of story cards, one per story, each with a news photo, its
+  topic and how many outlets cover it. The two most covered stories get large cards.
+  Click one for the summary and the headlines and links from each outlet.
 - **The reading** — a daily analysis across all stories: the overall mood, the
   cross-cutting themes, and what is rising or fading compared with previous days.
-- **Attention trends** — each topic's and mood's share of coverage, day by day.
+- **Where attention went** — each topic's share of the day's coverage, and its change
+  since the day before.
 - **Predictions with a track record** — four or five specific, checkable claims a day,
   each with a confidence, a check-by date and its second-order effect. When the date
-  arrives the claim is judged against later news as a hit, a miss or unclear, and the
-  running tally is shown on the wall.
+  arrives the claim is judged against later news as a hit, a miss or unclear. The wall
+  shows the running tally, the judged predictions with their verdicts, and the open ones
+  in order of due date.
 
 ## How it works
 
