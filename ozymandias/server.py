@@ -79,6 +79,14 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(title="Ozymandias", lifespan=lifespan)
 
 
+@app.middleware("http")
+async def no_stale_cache(request, call_next):
+    # Without this, browsers keep using old copies of wall.js and wall.css after an update.
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 def _day_or_latest(conn, day: str | None) -> str | None:
     if day:
         return day
