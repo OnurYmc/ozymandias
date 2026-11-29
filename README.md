@@ -54,6 +54,10 @@ the [Claude Code](https://claude.com/claude-code) CLI in non-interactive mode. T
 the Claude subscription you are logged in with, so no API key is needed and it amounts to a
 handful of calls a day.
 
+This is meant for personal use on your own machine, with your own login. Don't run it
+as a service for other people on your subscription; for that, use an API key and
+Anthropic's commercial terms.
+
 Both are set in `config.toml`. Delete the `[analyst]` section to run everything on the
 local model; expect noticeably weaker predictions if you do.
 
@@ -136,7 +140,7 @@ ozymandias/
   llm.py        model providers (Ollama, Claude Code)
   server.py     FastAPI app, JSON API and scheduler
   db.py         SQLite schema
-web/            the wall (index.html, wall.css, wall.js)
+web/            the wall (index.html, wall.css, wall.js; fonts/ holds the bundled fonts)
 tests/          pytest tests for ingestion and clustering
 ```
 
@@ -157,3 +161,8 @@ Tests: `.venv\Scripts\python -m pytest`
   to each source.
 - The predictions are an experiment, not advice. The track record exists so their
   accuracy is measured rather than assumed.
+
+## License
+
+MIT, see `LICENSE`. The bundled fonts in `web/fonts/` (Inter, Space Grotesk and
+JetBrains Mono) are under the SIL Open Font License 1.1; their licences sit next to them.
